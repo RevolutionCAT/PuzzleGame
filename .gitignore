@@ -2,3 +2,4 @@ node_modules/
 rules ig.txt
 debug.py
 __pycache__/
+.venv

@@ -195,8 +195,8 @@ function ToggleTheme() {
     const isDark = root.dataset.theme === "dark";
     if (isDark) {
         delete root.dataset.theme;
-        root.setItem("theme", "light");
-        
+        localStorage.setItem("theme", "light");
+
     }
     else {
         root.dataset.theme = "dark";

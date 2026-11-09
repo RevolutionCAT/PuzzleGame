@@ -1,4 +1,4 @@
-from . import engine, generators
+from . import enginePrepare, generators
 from datetime import date
 import threading
 
@@ -21,30 +21,30 @@ def UpdateData(ALGO_DIR, _cache, available_difficulties):
 
  
 def RenewData(today, ALGO_DIR, _cache, available_difficulties):
-    algorithms = engine.ListAlgorithms(ALGO_DIR)
+    algorithms = enginePrepare.ListAlgorithms(ALGO_DIR)
     seed = generators.GenerateSeed(today)
 
     for difficulty in available_difficulties: #one puzzle for each existing difficulty
         localSeed = generators.GenerateSeed(f"{seed}" + f"_{difficulty}")
 
-        chosenAlgorithm = engine.SelectAlgorithm(algorithms, localSeed)
+        chosenAlgorithm = enginePrepare.SelectAlgorithm(algorithms, localSeed)
         
-        puzzleData, simulationResult, localSeed, attempts = engine.GenerateValidPuzzle(chosenAlgorithm, difficulty, localSeed)
+        puzzleData, simulationResult, localSeed, attempts = enginePrepare.GenerateValidPuzzle(chosenAlgorithm, difficulty, localSeed)
 
-        chosenMode = engine.SelectMode(simulationResult["compatibleWith"], localSeed)
+        chosenMode = enginePrepare.SelectMode(simulationResult["compatibleWith"], localSeed)
 
-        forCache = SimplifyData(puzzleData, chosenMode, simulationResult, attempts)
+        simplified = SimplifyData(puzzleData, chosenMode, simulationResult, attempts)
 
         _cache[f"response_{difficulty}"] = {
-            "forGameStart": forCache[0],
-            "forSolutionCheck": forCache[1], 
+            "forGameStart": simplified[0],
+            "forSolutionCheck": simplified[1], 
             }
 
 
 
 def SimplifyData(puzzleData, chosenMode, simulationResult, attempts):
-    notNeededKeys = {"puzzle"}
-    additional = {key: var for key, var in puzzleData.items() if key not in notNeededKeys}
+    dropKeys = {"puzzle"}
+    additional = {key: var for key, var in puzzleData.items() if key not in dropKeys}
     
     forGameStart = {
         "puzzle": puzzleData["puzzle"],

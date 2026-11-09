@@ -28,8 +28,6 @@ def ListAlgorithms(algo_dir):
 
         result[algoType] = variations_of
 
-  #  print("\nRESULT OF ListAlgorithms: ", result)
-
     return result
 
 
@@ -47,7 +45,7 @@ def ChooseDetails(difficulty):
         return {
             "difficulty": difficulty,
             "attempts": 8,
-            "puzzle_length": [6, 8],
+            "puzzle_length": [6, 6],
             "minDifficulty": 4
         }
     elif difficulty == "hard":
@@ -61,7 +59,7 @@ def ChooseDetails(difficulty):
         return {
             "difficulty": difficulty,
             "attempts": 8,
-            "puzzle_length": [6, 8],
+            "puzzle_length": [8, 8],
             "minDifficulty": 10
         }
     elif difficulty == "fun":
@@ -72,10 +70,7 @@ def ChooseDetails(difficulty):
             "minDifficulty": -1
         }
     else:
-        return "Difficulty not chosen"
-    
-
-
+        return "Difficulty not chosen or chosen incorrectly."
 
 
 
@@ -136,7 +131,7 @@ def GeneratePuzzleData(algorithm, difficulty, localSeed):
 def RunSimulation(response, algorithm):
     print("ON ENTER TO RunSimulation: ", algorithm, response)
     puzzle_values = [bar["value"] for bar in response["puzzle"]]
-    module_path = f"static.py.algorithms.{algorithm['type']}.{algorithm['name']}.{algorithm['variation']}"
+    module_path = (f"server.algorithms.{algorithm['type']}." f"{algorithm['name']}.{algorithm['variation']}")
     module = importlib.import_module(module_path)
 
     if not hasattr(module, "Simulate"):

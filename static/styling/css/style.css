@@ -90,6 +90,7 @@ body {
 
 #moves-history-box {
     background: var(--movesLine);
+    transition: .3s;
     width: 96%;
     margin: 1%;
     padding: 10px;

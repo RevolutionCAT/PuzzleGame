@@ -1,5 +1,4 @@
-from . import engine
-
+from . import engineCheck
 
 
 
@@ -7,10 +6,10 @@ def MarkAnswer(playerMoves, currentState, difficulty, attempt, correctMoves, cor
     print(f"Player moves: {playerMoves}")
     print(f"Correct moves: {correctMoves}")
 
-    huntResults = engine.Hunt(playerMoves, correctMoves)
+    huntResults = engineCheck.Hunt(playerMoves, correctMoves)
 
-    markedMoves, iterationCompleteFlag = engine.MarkMoves(difficulty, huntResults, playerMoves, correctMoves)
-    markedObjects = engine.MarkObjects(difficulty, huntResults, markedMoves, playerMoves, 
+    markedMoves, iterationCompleteFlag = engineCheck.MarkMoves(difficulty, huntResults, playerMoves, correctMoves)
+    markedObjects = engineCheck.MarkObjects(difficulty, huntResults, markedMoves, playerMoves, 
                                        correctMoves, currentState, correctState, iterationCompleteFlag)
 
     return markedMoves, markedObjects, iterationCompleteFlag
@@ -20,9 +19,9 @@ def MarkAnswer(playerMoves, currentState, difficulty, attempt, correctMoves, cor
 
 def CheckErrors(obj, data):
     check_list = {
-        "post": engine.CheckPost,
-        "difficulty": engine.CheckDifficulty,
-        "puzzle": engine.CheckPuzzle,
+        "post": engineCheck.CheckPost,
+        "difficulty": engineCheck.CheckDifficulty,
+        "puzzle": engineCheck.CheckPuzzle,
     }
 
     if obj not in check_list:
