@@ -1,6 +1,6 @@
 ![Complexxity](static/images/github/complexxity_test_logo.png)
 
-# Complexxity
+# Complexxity //old name
 
 Wordle, but with algorithms!
 
@@ -12,7 +12,7 @@ A new unique puzzle is generated every day, and your goal is to guess which algo
 
 ## What makes the project unique?
 
-Unlike basic algorithm visualisers, Complexxity turns algorithms into interactive puzzles. A truly unique experience comes from a combination of an interesting approach that uses interaction with the UI as its core idea and a daily puzzle system where every challenge offers a fresh experience while encouraging players to understand and learn how each of the different algorithms work.
+Unlike basic algorithm visualisers, this project turns algorithms into interactive puzzles. A truly unique experience comes from a combination of an interesting approach that uses interaction with the UI as its core idea and a daily puzzle system where every challenge offers a fresh experience while encouraging players to understand and learn how each of the different algorithms work.
 
 ## Why this project was built
 
@@ -21,20 +21,19 @@ This project originally began as a small idea for a school portfolio. However, a
 ## The goal of the project
 
 The goal is to create a game that makes learning and recognising algorithms both challenging and enjoyable while offering a unique daily puzzle for players of different skill levels.
-Whether you're a student learning algorithms, a programmer looking for a daily challenge, or simply someone who enjoys difficult puzzles, Complexxity is designed to make algorithmic thinking engaging and interactive while also keeping it fun and enjoyable.
+Whether you're a student learning algorithms, a programmer looking for a daily challenge, or simply someone who enjoys difficult puzzles, this project is designed to make algorithmic thinking engaging and interactive while also keeping it fun and enjoyable.
 
 ## Current project stage
 
-The project is in the pre-prototype stage and currently stays in active development. The main focus is on finishing the prototype by adding the key features of the core game logic. 
+The project is in the early prototype stage and stays in active development in between my schoolwork. The main focus currently is to make the idea presentable by adding the key game concepts, on which the rest of the game will be based on.
 
 ## Planned features
 
-- Rewrite the rendering logic to vue
-- Improve existing visuals, add new visual features
+- Add auxiliary space
+- Add player move-state history (visual)
+- Bug fix
 - Add more puzzles
-- Add more interaction with the puzzle (player controls)
-- Fully add difficulties
 
 ## NOTICE!!!
-To run the game on your computer, you need to install the flask library beforehand! 
+To run the game on your computer, you need to install the flask library beforehand! Additionally, it uses Vite and Vue. 
 Not all versions of the game will work correctly.

@@ -15,7 +15,7 @@ def Simulate(original_puzzle):
     temporary = None
     for i in range(puzzle_length - 1):
         iteration = []
-        movedObj = {"moved": None, "additional": []}
+        movedObj = []
 
         for j in range(puzzle_length - i - 1):
             # iteration.append(f"c{j}-{j+1}")
@@ -32,7 +32,12 @@ def Simulate(original_puzzle):
                 movedObj["additional"].append(f"{puzzle_copy[j]}")
                 
                 iteration.append(f"s{j}-{j+1}")
+                movedObj.append([
+                    puzzle_copy[j]["index"],
+                    puzzle_copy[j + 1]["index"],
+                ])
         steps[f"i{i}"] = iteration
+        moved[f"i{i}"] = movedObj
 
     return {
             "stepsBI": steps, 

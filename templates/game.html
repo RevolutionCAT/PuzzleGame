@@ -1,35 +1,18 @@
-<!-- Design v0.6 -->
+<!-- Design v1.0 -->
 <!DOCTYPE html>
 <html>
     <head>
         <title>Puzzle</title>
-
-        <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
-        <link rel="stylesheet" href="{{ url_for('static', filename='styling/css/style.css') }}">
+        {% if config["DEBUG"] %}
+            <script type="module" src="http://localhost:5173/@vite/client"></script>
+            <script type="module" src="http://localhost:5173/src/main.js"></script>
+        {% else %}
+            <link rel="stylesheet" href="{{ url_for('static', filename='dist/assets/main.css') }}">
+            <script type="module" src="{{ url_for('static', filename='dist/assets/main.js') }}"></script>
+        {% endif %}
     </head>
 
-
     <body>
-        <button id="nav-toggle">☰</button>
-        <button id="difficulty-button">Change difficulty</button>
-        <button id="theme-toggle">Switch theme</button>
-
-        <div id="page-wrapper">
-            <div id="undo-redo-box">
-                <button id="undo-button">Undo</button>
-                <button id="redo-button">Redo</button>
-            </div>
-
-
-            <main id="game-area">
-                <div id="puzzle-container"></div>
-                <div id="moves-history-box"></div>
-            </main>
-
-            
-            <div id="submit-box">
-                <button id="submit-button">Submit</button>
-            </div>
-        </div>
+        <div id="app"></div>
     </body>
 </html>

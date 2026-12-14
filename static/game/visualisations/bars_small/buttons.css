@@ -1,0 +1,25 @@
+/* Only positioning here */
+
+.game-shell[data-visualisation="bars_small"] .game-control {
+    position: absolute;
+    z-index: 1;
+}
+
+.game-shell[data-visualisation="bars_small"] .game-control--undo-redo {
+    top: 0;
+    left: 0;
+    transform: translateX(-100%);
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+}
+
+.game-shell[data-visualisation="bars_small"] .game-control--submit {
+    right: 0;
+    bottom: 0;
+    transform: translateX(100%);
+}
+
+.game-shell[data-visualisation="bars_small"] .game-control button {
+    margin: 0;
+}

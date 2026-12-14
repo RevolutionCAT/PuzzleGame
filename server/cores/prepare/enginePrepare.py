@@ -1,5 +1,6 @@
 import os, importlib
 from . import generators
+from gamerules import difficulties
 
 
 def ListAlgorithms(algo_dir):
@@ -29,51 +30,6 @@ def ListAlgorithms(algo_dir):
         result[algoType] = variations_of
 
     return result
-
-
-
-
-def ChooseDetails(difficulty):
-    if difficulty == "easy":
-        return {
-            "difficulty": difficulty,
-            "attempts": 8,
-            "puzzle_length": [6, 8],
-            "minDifficulty": 2.5
-        }
-    elif difficulty == "medium":
-        return {
-            "difficulty": difficulty,
-            "attempts": 8,
-            "puzzle_length": [6, 6],
-            "minDifficulty": 4
-        }
-    elif difficulty == "hard":
-        return {
-            "difficulty": difficulty,
-            "attempts": 8,
-            "puzzle_length": [6, 8],
-            "minDifficulty": 6
-        }
-    elif difficulty == "insane":
-        return {
-            "difficulty": difficulty,
-            "attempts": 8,
-            "puzzle_length": [8, 8],
-            "minDifficulty": 10
-        }
-    elif difficulty == "fun":
-        return {
-            "difficulty": difficulty,
-            "attempts": 8,
-            "puzzle_length": [6, 8],
-            "minDifficulty": -1
-        }
-    else:
-        return "Difficulty not chosen or chosen incorrectly."
-
-
-
 
 
 
@@ -116,13 +72,13 @@ def GeneratePuzzleData(algorithm, difficulty, localSeed):
     if generator is None:
         raise ValueError(f"No generator registered for algorithm type: {algorithm['type']}")
 
-    details = ChooseDetails(difficulty)
+    details = difficulties[difficulty]
     RNG = generators.mulberry32(localSeed)
 
-    lowest, highest = details["puzzle_length"]
-    details["puzzle_length"] = generators.Sim_Randint(RNG, lowest, highest) #update puzzle length
+    lowest, highest = details.puzzle_length
+    chosenLength = generators.Sim_Randint(RNG, lowest, highest) #update puzzle length
     
-    response = generator(algorithm, details, localSeed) # {puzzle: {bar1: x, bar2: y, bar3: z}, ?target: X, ...}
+    response = generator(algorithm, chosenLength, localSeed) # {puzzle: {bar1: x, bar2: y, bar3: z}, ?target: X, ...}
     return response 
 
 
@@ -143,7 +99,7 @@ def RunSimulation(response, algorithm):
 
 
 def CheckIfValid(simulationResult, difficulty):
-    minDifficulty = ChooseDetails(difficulty)["minDifficulty"]
+    minDifficulty = difficulties[difficulty].minDifficulty
 
     if simulationResult["puzzleDifficulty"] >= minDifficulty:
         return True
@@ -156,9 +112,9 @@ def GenerateValidPuzzle(algorithm, difficulty, localSeed):
         puzzleData = GeneratePuzzleData(algorithm, difficulty, localSeed)
         simulationResult = RunSimulation(puzzleData, algorithm)
         if CheckIfValid(simulationResult, difficulty):
-            return puzzleData, simulationResult, localSeed, ChooseDetails(difficulty)["attempts"]
+            return puzzleData, simulationResult, localSeed
         localSeed = generators.GenerateSeed(f"{localSeed}_{count}")
-    raise TimeoutError(f"No valid puzzle after {200} attempts")
+    raise TimeoutError(f"No valid puzzle after {200} attempts. Something might be wrong.")
 
 
 
