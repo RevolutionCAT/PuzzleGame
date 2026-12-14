@@ -23,10 +23,10 @@ def Simulate(original_puzzle):
                 simulationDifficulty += 0.5
 
                 iteration.append(f"s{j}-{j+1}")
-                movedObj.append({
-                    "main": puzzle_copy[j]["index"],
-                    "additional": [puzzle_copy[j + 1]["index"]]
-                    })
+                movedObj.append([
+                    puzzle_copy[j]["index"],
+                    puzzle_copy[j + 1]["index"],
+                ])
                 
                 puzzle_copy[j], puzzle_copy[j + 1] = puzzle_copy[j + 1], puzzle_copy[j]
                 swapped = True

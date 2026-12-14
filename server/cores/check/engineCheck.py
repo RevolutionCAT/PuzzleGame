@@ -1,6 +1,4 @@
 from flask import abort
-import re
-
 
 
 def FindMatches(listA, listB):
@@ -53,8 +51,8 @@ def Hunt(playerData, correctData):
     grayMovesIX = set()
 
     for i, j in relatedIndexes.items():
-        playerObjects = [playerData[i]["objects"]["main"], *playerData[i]["objects"]["additional"]]
-        correctObjects = [correctData[j]["objects"]["main"], *correctData[j]["objects"]["additional"]]
+        playerObjects = playerData[i]["objects"]
+        correctObjects = correctData[j]["objects"]
 
         if playerObjects != correctObjects:
             grayMovesIX.add(i)
@@ -124,7 +122,7 @@ def CheckExceptions(markedObjectsRaw, barsID, huntResults, correctMoves, require
     # Account for every correct interaction that the player missed
     for j, move in enumerate(correctMoves):
         if j not in usedCorrect:
-            expectedObjects = [move["objects"]["main"], *move["objects"]["additional"]]
+            expectedObjects = move["objects"]
 
             for obj in expectedObjects:
                 markedObjectsRaw[obj] = OverrideMark(markedObjectsRaw.get(obj), "gray")
@@ -145,9 +143,9 @@ def CheckExceptions(markedObjectsRaw, barsID, huntResults, correctMoves, require
 
 
 
-def MarkObjects(difficulty, huntResults, markedMoves, playerMoves, correctMoves, 
+def MarkObjects(difficulty, huntResults, markedMoves, playerMoves, correctMoves,
                 currentPuzzleState, correctPuzzleState, iterationComplete):
-    barsID = [bar["index"] for bar in currentPuzzleState]
+    barsID = [bar["index"] for bar in correctPuzzleState]
     if iterationComplete:
         return [{"object": obj, "mark": "green"} for obj in barsID] #return markedObjects
 
@@ -157,12 +155,12 @@ def MarkObjects(difficulty, huntResults, markedMoves, playerMoves, correctMoves,
     correctCounts = {obj: 0 for obj in barsID}
 
     for move in correctMoves:
-        for obj in [move["objects"]["main"], *move["objects"]["additional"]]:
+        for obj in move["objects"]:
             requiredCounts[obj] += 1
 
     wrongObjects = set()
     for i in range(len(playerMoves)):
-        consideredObjects = [playerMoves[i]["objects"]["main"], *playerMoves[i]["objects"]["additional"]]
+        consideredObjects = playerMoves[i]["objects"]
         correctIndex = huntResults["relatedIndexes"].get(i)
 
         if correctIndex is not None:
@@ -182,7 +180,6 @@ def MarkObjects(difficulty, huntResults, markedMoves, playerMoves, correctMoves,
         for obj, mark in zip(consideredObjects, marks):
             previous = markedObjectsRaw.get(obj)
             markedObjectsRaw[obj] = OverrideMark(previous, mark)
-
 
     markedObjectsRaw = CheckExceptions(markedObjectsRaw, barsID, huntResults, correctMoves, 
                                        requiredCounts, correctCounts, currentPuzzleState, correctPuzzleState, wrongObjects)

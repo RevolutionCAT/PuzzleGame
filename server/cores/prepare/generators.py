@@ -15,7 +15,7 @@ def GenerateSeed(date):
     hash = abs(hash)
     hash &= 0xFFFFFFFF  # work in unsigned 32 bit
 
-    # MurmurHash (v3) part
+    # MurmurHash 3 
     hash ^= hash >> 16
     hash = (hash * 0x85ebca6b) & 0xFFFFFFFF
     hash ^= hash >> 13
@@ -28,7 +28,7 @@ def GenerateSeed(date):
 
 def js_math_imul(a, b):
     return (a * b) & 0xFFFFFFFF
-def mulberry32(seed):
+def mulberry32(seed): # thats PRNG
     seed = seed & 0xFFFFFFFF  # keep as unsigned 32-bit
 
     def rng():
@@ -60,12 +60,12 @@ def IdentifyGen(algo_type):
 
 
 @IdentifyGen("sorting")
-def sorting(algorithm, details, localSeed):
+def sorting(algorithm, puzzleLength, localSeed):
     name = algorithm["name"] #example of the structure of algorithm argument
     RNG = mulberry32(localSeed+1)
 
     puzzle = []     # [{"index": "bar1", "value": 6}, {"index": "bar2", "value": 8}]
-    for i in range(details["puzzle_length"]):
+    for i in range(puzzleLength):
         bar = "bar"+f"{i}" #bar1, bar2, bar3. . .
         value = Sim_Randint(RNG, 1, 10)
         puzzle.append({"index": bar, "value": value})

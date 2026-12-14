@@ -1,5 +1,8 @@
 node_modules/
-rules ig.txt
 debug.py
 __pycache__/
 .venv
+plan/
+static/dist/
+dev_control.json
+dev.log

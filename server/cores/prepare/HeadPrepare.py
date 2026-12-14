@@ -1,4 +1,5 @@
 from . import enginePrepare, generators
+from gamerules import difficulties
 from datetime import date
 import threading
 
@@ -28,10 +29,9 @@ def RenewData(today, ALGO_DIR, _cache, available_difficulties):
         localSeed = generators.GenerateSeed(f"{seed}" + f"_{difficulty}")
 
         chosenAlgorithm = enginePrepare.SelectAlgorithm(algorithms, localSeed)
-        
-        puzzleData, simulationResult, localSeed, attempts = enginePrepare.GenerateValidPuzzle(chosenAlgorithm, difficulty, localSeed)
-
+        puzzleData, simulationResult, localSeed = enginePrepare.GenerateValidPuzzle(chosenAlgorithm, difficulty, localSeed)
         chosenMode = enginePrepare.SelectMode(simulationResult["compatibleWith"], localSeed)
+        attempts = difficulties[difficulty].attempts
 
         simplified = SimplifyData(puzzleData, chosenMode, simulationResult, attempts)
 

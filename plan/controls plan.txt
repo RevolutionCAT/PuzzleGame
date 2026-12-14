@@ -65,8 +65,8 @@ will look like a line between two bars.
 to create the line, user clicks above the bars but between them and moves the mouse straight down. then the line will appear.
 HOWEVER, THERES A PROBLEM: distinguish between selection and splitting. similar problem to select vs drag.
 
-- go:
-will be considered automatically, for example:
+- go: (pointer)
+will be considered mostly automatically, for example:
 user splits the bars in two and STARTS interacting with the right side. before any move is recorded, the "gX" will be recorded
 and only after that the rest of the moves will also be recorded.
 visually, e.g. after splitting the bars, if the user starts making moves on the left side, and algorithm is doing it on the right
